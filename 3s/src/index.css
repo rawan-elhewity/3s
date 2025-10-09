@@ -1,0 +1,410 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Advanced 3S Engineering Safety Company Design System - RTL Arabic */
+
+@layer base {
+  :root {
+    /* Enhanced Brand Colors with Arabic Design Focus */
+    --background: 0 0% 100%;
+    --foreground: 210 22% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 22% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 22% 12%;
+
+    /* Sophisticated Engineering Blue with Golden Touch */
+    --primary: 210 100% 28%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 210 100% 40%;
+    --primary-deep: 210 100% 20%;
+
+    /* Elegant Gray with Warmth */
+    --secondary: 210 15% 94%;
+    --secondary-foreground: 210 22% 15%;
+
+    --muted: 210 15% 96%;
+    --muted-foreground: 210 12% 42%;
+
+    /* Safety Green Accent */
+    --accent: 145 70% 42%;
+    --accent-foreground: 0 0% 100%;
+    --accent-glow: 145 70% 52%;
+
+    /* Enhanced Safety Green */
+    --success: 145 70% 42%;
+    --success-foreground: 0 0% 100%;
+
+    /* Professional Warning */
+    --warning: 35 95% 55%;
+    --warning-foreground: 210 22% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 15% 88%;
+    --input: 210 15% 94%;
+    --ring: 210 100% 28%;
+
+    --radius: 1rem;
+
+    /* Advanced Gradients for Arabic Design */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary-deep)) 0%, hsl(var(--primary)) 50%, hsl(var(--primary-glow)) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-glow)));
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
+    --gradient-luxury: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 50%, hsl(var(--primary-glow)) 100%);
+    --gradient-arabic: linear-gradient(120deg, hsl(var(--primary-deep)), hsl(var(--accent)), hsl(var(--primary)));
+
+    /* Enhanced Shadows with Arabic Elegance */
+    --shadow-elegant: 0 20px 60px -15px hsl(var(--primary) / 0.3);
+    --shadow-card: 0 8px 25px -8px hsl(210 22% 12% / 0.15);
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.4);
+    --shadow-luxury: 0 25px 50px -12px hsl(var(--accent) / 0.25);
+
+    /* Arabic-Optimized Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-elegant: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-arabic;
+    direction: rtl;
+    text-align: right;
+  }
+
+  /* RTL Support */
+  [dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+  }
+
+  [dir="rtl"] .rtl-flip {
+    transform: scaleX(-1);
+  }
+
+  /* Arabic Typography */
+  .text-arabic {
+    font-family: 'Cairo', 'Tajawal', Arial, sans-serif;
+    font-feature-settings: "liga" on, "calt" on;
+  }
+
+  .text-arabic-heading {
+    font-family: 'Amiri', 'Cairo', serif;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+}
+
+@layer components {
+  /* Enhanced Arabic Button Variants */
+  .btn-hero {
+    @apply bg-gradient-to-l from-primary via-primary-glow to-accent text-primary-foreground px-10 py-5 rounded-2xl font-bold text-lg tracking-wide transition-all duration-500 hover:shadow-2xl hover:scale-110 focus:ring-4 focus:ring-primary/40 relative overflow-hidden;
+  }
+
+  .btn-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.6s;
+  }
+
+  .btn-hero:hover::before {
+    left: 100%;
+  }
+
+  .btn-accent {
+    @apply bg-gradient-to-l from-accent via-accent-glow to-accent-glow text-accent-foreground px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-xl hover:scale-105;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary bg-transparent px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:bg-gradient-to-l hover:from-primary hover:to-primary-glow hover:text-primary-foreground hover:shadow-xl hover:scale-105;
+  }
+
+  /* Enhanced Card Components with Arabic Flair */
+  .card-hover {
+    @apply transition-all duration-500 hover:shadow-2xl hover:-translate-y-4 hover:scale-105;
+  }
+
+  .card-professional {
+    @apply bg-card rounded-2xl p-8 shadow-lg border-2 border-border/50 transition-all duration-500 hover:shadow-2xl hover:border-primary/30 relative overflow-hidden;
+  }
+
+  .card-professional::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    bottom: -2px;
+    left: -2px;
+    background: var(--gradient-luxury);
+    border-radius: inherit;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.4s;
+  }
+
+  .card-professional:hover::before {
+    opacity: 0.1;
+  }
+
+  /* Enhanced Animated Elements */
+  .link-animated {
+    @apply relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-1 after:bottom-0 after:right-0 after:bg-gradient-to-l after:from-primary after:to-accent after:origin-bottom-left after:transition-transform after:duration-500 hover:after:scale-x-100 hover:after:origin-bottom-right;
+  }
+
+  /* Luxury Gradient Backgrounds */
+  .bg-hero {
+    background: var(--gradient-hero);
+    position: relative;
+  }
+
+  .bg-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-arabic);
+    opacity: 0.1;
+    animation: gradientShift 10s ease-in-out infinite;
+  }
+
+  .bg-accent-gradient {
+    background: var(--gradient-accent);
+  }
+
+  .bg-subtle-gradient {
+    background: var(--gradient-subtle);
+    position: relative;
+  }
+
+  .bg-luxury {
+    background: var(--gradient-luxury);
+  }
+
+  /* Arabic Decorative Elements */
+  .arabic-pattern {
+    position: relative;
+  }
+
+  .arabic-pattern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, var(--accent) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+
+  /* Enhanced Interactive Elements */
+  .interactive-card {
+    @apply transition-all duration-700 hover:shadow-2xl hover:-translate-y-6 hover:scale-105;
+    transform-style: preserve-3d;
+  }
+
+  .interactive-card:hover {
+    box-shadow: 0 40px 80px -20px hsl(var(--primary) / 0.4);
+  }
+
+  .floating-element {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  /* Enhanced Arabic Animations */
+  .animate-fade-in {
+    animation: fadeInArabic 0.8s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUpArabic 1s ease-out forwards;
+  }
+
+  .animate-bounce-in {
+    animation: bounceInArabic 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+  }
+
+  .animate-slide-right {
+    animation: slideRight 1s ease-out forwards;
+  }
+
+  .animate-rotate-in {
+    animation: rotateIn 1s ease-out forwards;
+  }
+
+  .animate-scale-up {
+    animation: scaleUp 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeInArabic {
+    from {
+      opacity: 0;
+      transform: translateY(30px) rotate(-5deg);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) rotate(0deg);
+    }
+  }
+
+  @keyframes slideUpArabic {
+    from {
+      opacity: 0;
+      transform: translateY(50px) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes bounceInArabic {
+    from {
+      opacity: 0;
+      transform: scale(0.3) rotate(-10deg);
+    }
+    50% {
+      transform: scale(1.1) rotate(5deg);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+
+  @keyframes slideRight {
+    from {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes rotateIn {
+    from {
+      opacity: 0;
+      transform: rotate(-180deg) scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes scaleUp {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(var(--primary) / 0.6);
+    }
+  }
+
+  @keyframes gradientShift {
+    0%, 100% {
+      opacity: 0.1;
+    }
+    50% {
+      opacity: 0.2;
+    }
+  }
+}
