@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ScrollToTop from "@/components/ScrollToTop";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import Services from "./pages/Services";
@@ -31,6 +32,7 @@ import AdminPages from "./admin/AdminPages";
 import AdminAppointments from "./admin/AdminAppointments";
 import AdminLayout from "./admin/AdminLayout";
 import NotFound from "./pages/NotFound";
+import ApiTest from "./pages/ApiTest";
 
 const queryClient = new QueryClient();
 
@@ -39,14 +41,15 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <ScrollToTop />
         <Routes>
           {/* Admin Login Route - بدون layout */}
           <Route path="/admin/login" element={<AdminLogin />} />
           
           {/* Admin Routes - بدون هيدر وفوتر */}
           <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<Admin />} />
+            <Route index element={<Navigate to="/admin/dashboard" replace />} />
             <Route path="dashboard" element={<AdminDashboard />} />
             <Route path="analytics" element={<AdminAnalytics />} />
             <Route path="contacts" element={<AdminContacts />} />
@@ -148,6 +151,17 @@ const App = () => (
               <Header />
               <main id="main-content" className="flex-1">
                 <Contact />
+              </main>
+              <Footer />
+            </div>
+          } />
+
+          {/* API Test Route */}
+          <Route path="/api-test" element={
+            <div className="min-h-screen flex flex-col">
+              <Header />
+              <main id="main-content" className="flex-1">
+                <ApiTest />
               </main>
               <Footer />
             </div>

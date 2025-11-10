@@ -23,7 +23,9 @@ const Blog = () => {
       setLoading(true);
       const response = await apiService.getBlogPosts();
       if (response.status === 'success' && response.data) {
-        setBlogPosts(response.data);
+        // فلترة المقالات لإظهار المرئية فقط
+        const visiblePosts = response.data.filter(post => post.visible !== false);
+        setBlogPosts(visiblePosts);
       }
     } catch (err) {
       console.error('Error loading blog posts:', err);
@@ -43,9 +45,9 @@ const Blog = () => {
     "البيئة والاستدامة"
   ];
 
-  const recentPosts = blogPosts.slice(0, 3);
+  const recentPosts = (blogPosts || []).slice(0, 3);
 
-  const filteredPosts = blogPosts.filter(post => {
+  const filteredPosts = (blogPosts || []).filter(post => {
     const matchesSearch = post.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          post.excerpt?.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory === "جميع المقالات" || post.category === selectedCategory;
@@ -165,6 +167,25 @@ const Blog = () => {
                 <div className="flex items-center space-x-2 rtl:space-x-reverse">
                   <Filter className="w-4 h-4 text-muted-foreground" />
                   <span className="text-sm text-muted-foreground">مرتب حسب التاريخ</span>
+                  {/* Debug buttons */}
+                  <button 
+                    onClick={() => {
+                      const stored = localStorage.getItem('3s_blog_posts');
+                      console.log('Stored blog posts:', stored ? JSON.parse(stored) : 'None');
+                    }}
+                    className="text-xs bg-blue-500 text-white px-2 py-1 rounded mr-2"
+                  >
+                    Debug
+                  </button>
+                  <button 
+                    onClick={() => {
+                      localStorage.removeItem('3s_blog_posts');
+                      window.location.reload();
+                    }}
+                    className="text-xs bg-red-500 text-white px-2 py-1 rounded"
+                  >
+                    Reset
+                  </button>
                 </div>
               </div>
 
@@ -222,7 +243,7 @@ const Blog = () => {
 
                       {/* Tags */}
                       <div className="flex flex-wrap gap-2">
-                        {post.tags.map((tag) => (
+                        {(post.tags || []).map((tag) => (
                           <Badge key={tag} variant="outline" className="text-xs">
                             {tag}
                           </Badge>
@@ -230,7 +251,7 @@ const Blog = () => {
                       </div>
 
                       {/* Read More Button */}
-                      <Link to={`/blog/${post.id}`}>
+                      <Link to={`/blog/${post.slug || post.id}`}>
                         <Button
                           variant="ghost"
                           className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 mt-4"

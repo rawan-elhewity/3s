@@ -1,6 +1,7 @@
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Link } from "react-router-dom";
 import project1 from "@/assets/project-1.jpg";
 import project2 from "@/assets/project-2.jpg";
 import project3 from "@/assets/project-3.jpg";
@@ -131,10 +132,12 @@ const ProjectsSection = () => {
 
         {/* CTA Section */}
         <div className="text-center mt-16 animate-bounce-in">
-          <Button className="btn-hero text-lg px-8 py-4 h-auto">
-            عرض جميع المشاريع
-            <ArrowLeft className="w-5 h-5 me-3" />
-          </Button>
+          <Link to="/projects">
+            <Button className="btn-hero text-lg px-8 py-4 h-auto">
+              عرض جميع المشاريع
+              <ArrowLeft className="w-5 h-5 me-3" />
+            </Button>
+          </Link>
         </div>
       </div>
     </section>

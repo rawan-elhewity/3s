@@ -185,6 +185,10 @@
     @apply bg-gradient-to-l from-accent via-accent-glow to-accent-glow text-accent-foreground px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-xl hover:scale-105;
   }
 
+  .btn-primary {
+    @apply bg-gradient-to-l from-primary to-primary-glow text-primary-foreground px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105 focus:ring-4 focus:ring-primary/30;
+  }
+
   .btn-outline {
     @apply border-2 border-primary text-primary bg-transparent px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:bg-gradient-to-l hover:from-primary hover:to-primary-glow hover:text-primary-foreground hover:shadow-xl hover:scale-105;
   }

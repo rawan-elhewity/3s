@@ -9,7 +9,7 @@ const ProjectDetail = () => {
 
   // Mock project data - in real app this would come from API
   const projectsData = {
-    "riyadh-mall": {
+    "riyadh-commercial-complex": {
       title: "مجمع الرياض التجاري الكبير",
       category: "مباني تجارية",
       description: "تقييم شامل للسلامة الهندسية لمجمع تجاري كبير يضم أكثر من 200 محل تجاري ومكاتب إدارية على مساحة 50,000 متر مربع.",
@@ -51,7 +51,7 @@ const ProjectDetail = () => {
         "خطة طوارئ مخصصة للمجمع"
       ]
     },
-    "business-tower": {
+    "advanced-business-tower": {
       title: "برج الأعمال المتطور",
       category: "مباني إدارية",
       description: "استشارات هندسية متقدمة لبرج أعمال حديث يضم مكاتب شركات عالمية ومحلية مع أحدث تقنيات السلامة والأمان.",

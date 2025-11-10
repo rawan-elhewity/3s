@@ -5,6 +5,16 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import {
   Users,
   FileText,
   Calculator,
@@ -18,7 +28,10 @@ import {
   Activity,
   LogOut,
   Settings,
-  Bell
+  Bell,
+  Search,
+  Filter,
+  X
 } from "lucide-react";
 
 interface DashboardStats {
@@ -56,8 +69,13 @@ interface Contact {
 const AdminDashboard = () => {
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [contacts, setContacts] = useState<Contact[]>([]);
+  const [allContacts, setAllContacts] = useState<Contact[]>([]);
+  const [filteredContacts, setFilteredContacts] = useState<Contact[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [showAllContacts, setShowAllContacts] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -66,8 +84,9 @@ const AdminDashboard = () => {
   }, []);
 
   const checkAuth = () => {
-    const token = localStorage.getItem('admin_token');
-    if (!token) {
+    const token = localStorage.getItem('auth_token');
+    const isAuthenticated = localStorage.getItem('isAuthenticated');
+    if (!token || isAuthenticated !== 'true') {
       navigate('/admin/login');
       return;
     }
@@ -75,41 +94,179 @@ const AdminDashboard = () => {
 
   const loadDashboardData = async () => {
     try {
-      const token = localStorage.getItem('admin_token');
-      if (!token) {
+      const token = localStorage.getItem('auth_token');
+      const isAuthenticated = localStorage.getItem('isAuthenticated');
+      if (!token || isAuthenticated !== 'true') {
         navigate('/admin/login');
         return;
       }
 
-      // تحميل إحصائيات لوحة التحكم
-      const dashboardResponse = await fetch('http://localhost:8080/api/admin/dashboard', {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        }
-      });
+      try {
+        // محاولة تحميل البيانات من الـ Backend
+        const response = await fetch('http://localhost:8080/api/admin/dashboard', {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          }
+        });
 
-      if (dashboardResponse.ok) {
-        const dashboardData = await dashboardResponse.json();
-        if (dashboardData.status === 'success') {
-          setStats(dashboardData.data);
+        if (response.ok) {
+          const data = await response.json();
+          if (data.status === 'success') {
+            setStats(data.data);
+          } else {
+            throw new Error('Backend returned error');
+          }
+        } else {
+          throw new Error('Backend request failed');
         }
+      } catch (backendError) {
+        console.warn('Backend not available, using mock data:', backendError);
+        
+        // استخدام البيانات الوهمية كـ fallback
+        const mockStats: DashboardStats = {
+          total_contacts: 150,
+          total_consultations: 45,
+          total_calculations: 78,
+          total_appointments: 23,
+          monthly_stats: {
+            contacts: [12, 15, 18, 22, 28, 35, 42, 38, 45, 52, 48, 55],
+            consultations: [3, 5, 7, 8, 12, 15, 18, 16, 20, 22, 19, 25]
+          },
+          status_distribution: {
+            new: 25,
+            reviewing: 15,
+            completed: 85,
+            cancelled: 5
+          }
+        };
+        setStats(mockStats);
       }
 
-      // تحميل جهات الاتصال الحديثة
-      const contactsResponse = await fetch('http://localhost:8080/api/admin/contacts', {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        }
-      });
+      // تحميل جهات الاتصال من الـ Backend
+      let contactsData: Contact[] = [];
+      
+      try {
+        const contactsResponse = await fetch('http://localhost:8080/api/admin/contacts', {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          }
+        });
 
-      if (contactsResponse.ok) {
-        const contactsData = await contactsResponse.json();
-        if (contactsData.status === 'success') {
-          setContacts(contactsData.data.slice(0, 5)); // أحدث 5 جهات اتصال
+        if (contactsResponse.ok) {
+          const contactsResult = await contactsResponse.json();
+          if (contactsResult.status === 'success' && contactsResult.data.contacts) {
+            contactsData = contactsResult.data.contacts;
+          } else {
+            throw new Error('Backend contacts data invalid');
+          }
+        } else {
+          throw new Error('Backend contacts request failed');
+        }
+      } catch (contactsError) {
+        console.warn('Backend contacts not available, using localStorage:', contactsError);
+        
+        // Fallback إلى localStorage
+        const storedContacts = localStorage.getItem('3s_contacts');
+        if (storedContacts) {
+          contactsData = JSON.parse(storedContacts);
+        } else {
+          // بيانات وهمية للجهات
+        contactsData = [
+          {
+            id: 1,
+            name: "أحمد محمد السالم",
+            email: "ahmed.salem@example.com",
+            phone: "+966501234567",
+            company: "شركة البناء الحديث",
+            subject: "استفسار عن خدمات التقييم الهندسي",
+            message: "نود معرفة المزيد عن خدمات تقييم السلامة الهندسية وتكلفتها للمباني التجارية الكبيرة...",
+            service: "تقييم السلامة الهندسية",
+            status: "جديد",
+            priority: "عالية",
+            date: new Date(Date.now() - 1000 * 60 * 30).toISOString(), // منذ 30 دقيقة
+            replies: []
+          },
+          {
+            id: 2,
+            name: "فاطمة عبد الرحمن",
+            email: "fatima.ar@company.com",
+            phone: "+966502345678",
+            company: "مجموعة الإنشاءات المتطورة",
+            subject: "طلب استشارة فنية عاجلة",
+            message: "نحتاج إلى استشارة فنية عاجلة بخصوص مشروع برج سكني جديد في الرياض...",
+            service: "استشارات فنية",
+            status: "قيد المراجعة",
+            priority: "عالية",
+            date: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(), // منذ ساعتين
+            replies: [{ message: "تم استلام طلبكم وسيتم الرد خلال 24 ساعة", date: new Date().toISOString() }]
+          },
+          {
+            id: 3,
+            name: "خالد المطيري",
+            email: "khalid.m@construction.sa",
+            phone: "+966503456789",
+            company: "شركة المطيري للمقاولات",
+            subject: "تقييم مخاطر مشروع صناعي",
+            message: "نرغب في الحصول على تقييم شامل للمخاطر لمشروع مصنع جديد في المنطقة الصناعية...",
+            service: "تقييم المخاطر",
+            status: "مكتمل",
+            priority: "متوسطة",
+            date: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(), // منذ يوم
+            replies: []
+          },
+          {
+            id: 4,
+            name: "نورا الأحمد",
+            email: "nora.ahmed@hospital.gov.sa",
+            phone: "+966504567890",
+            company: "مستشفى الملك فهد",
+            subject: "فحص أنظمة السلامة في المستشفى",
+            message: "نحتاج إلى فحص شامل لأنظمة السلامة والإطفاء في المستشفى وفقاً للمعايير الدولية...",
+            service: "فحص أنظمة السلامة",
+            status: "جديد",
+            priority: "عالية",
+            date: new Date(Date.now() - 1000 * 60 * 60 * 6).toISOString(), // منذ 6 ساعات
+            replies: []
+          },
+          {
+            id: 5,
+            name: "محمد العتيبي",
+            email: "mohammed.otaibi@mall.com",
+            phone: "+966505678901",
+            company: "مجمع الرياض التجاري",
+            subject: "تحديث أنظمة الإنذار المبكر",
+            message: "نود تحديث أنظمة الإنذار المبكر في المجمع التجاري وإضافة تقنيات حديثة...",
+            service: "أنظمة الإنذار",
+            status: "قيد المراجعة",
+            priority: "متوسطة",
+            date: new Date(Date.now() - 1000 * 60 * 60 * 12).toISOString(), // منذ 12 ساعة
+            replies: []
+          },
+          {
+            id: 6,
+            name: "سارة الزهراني",
+            email: "sara.zahrani@school.edu.sa",
+            phone: "+966506789012",
+            company: "مدارس الأندلس الأهلية",
+            subject: "تقييم السلامة للمباني المدرسية",
+            message: "نحتاج إلى تقييم شامل للسلامة في مباني المدرسة الجديدة قبل بداية العام الدراسي...",
+            service: "تقييم السلامة التعليمية",
+            status: "مكتمل",
+            priority: "متوسطة",
+            date: new Date(Date.now() - 1000 * 60 * 60 * 48).toISOString(), // منذ يومين
+            replies: []
+          }
+        ];
+        // حفظ البيانات الوهمية في localStorage
+        localStorage.setItem('3s_contacts', JSON.stringify(contactsData));
         }
       }
+      
+      setAllContacts(contactsData);
+      setFilteredContacts(contactsData);
+      setContacts(contactsData.slice(0, 5)); // أحدث 5 جهات اتصال
 
     } catch (error) {
       console.error('Error loading dashboard data:', error);
@@ -120,9 +277,39 @@ const AdminDashboard = () => {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('admin_token');
-    localStorage.removeItem('admin_user');
+    localStorage.removeItem('auth_token');
+    localStorage.removeItem('user');
+    localStorage.removeItem('isAuthenticated');
     navigate('/admin/login');
+  };
+
+  const handleSearch = (term: string) => {
+    setSearchTerm(term);
+    filterContacts(term, statusFilter);
+  };
+
+  const handleStatusFilter = (status: string) => {
+    setStatusFilter(status);
+    filterContacts(searchTerm, status);
+  };
+
+  const filterContacts = (search: string, status: string) => {
+    let filtered = allContacts;
+
+    if (search) {
+      filtered = filtered.filter(contact =>
+        contact.name.toLowerCase().includes(search.toLowerCase()) ||
+        contact.email.toLowerCase().includes(search.toLowerCase()) ||
+        contact.subject.toLowerCase().includes(search.toLowerCase()) ||
+        contact.company?.toLowerCase().includes(search.toLowerCase())
+      );
+    }
+
+    if (status !== "all") {
+      filtered = filtered.filter(contact => contact.status === status);
+    }
+
+    setFilteredContacts(filtered);
   };
 
   const formatDate = (dateString: string) => {
@@ -271,10 +458,133 @@ const AdminDashboard = () => {
                 <Mail className="w-5 h-5" />
                 آخر الاستفسارات
               </CardTitle>
-              <Button variant="outline" size="sm">
-                <Eye className="w-4 h-4 mr-2" />
-                عرض الكل
-              </Button>
+              <Dialog open={showAllContacts} onOpenChange={setShowAllContacts}>
+                <DialogTrigger asChild>
+                  <Button variant="outline" size="sm">
+                    <Eye className="w-4 h-4 mr-2" />
+                    عرض الكل
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-4xl max-h-[80vh]" dir="rtl">
+                  <DialogHeader>
+                    <DialogTitle className="flex items-center gap-2">
+                      <Mail className="w-5 h-5" />
+                      جميع الاستفسارات ({filteredContacts.length})
+                    </DialogTitle>
+                    <DialogDescription>
+                      إدارة ومراجعة جميع الاستفسارات الواردة من العملاء
+                    </DialogDescription>
+                  </DialogHeader>
+                  
+                  {/* Search and Filter */}
+                  <div className="flex gap-4 mb-4">
+                    <div className="flex-1 relative">
+                      <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                      <Input
+                        placeholder="البحث في الاستفسارات..."
+                        value={searchTerm}
+                        onChange={(e) => handleSearch(e.target.value)}
+                        className="pr-10"
+                      />
+                    </div>
+                    <select
+                      value={statusFilter}
+                      onChange={(e) => handleStatusFilter(e.target.value)}
+                      className="px-3 py-2 border border-gray-300 rounded-md text-sm"
+                    >
+                      <option value="all">جميع الحالات</option>
+                      <option value="جديد">جديد</option>
+                      <option value="قيد المراجعة">قيد المراجعة</option>
+                      <option value="مكتمل">مكتمل</option>
+                      <option value="ملغي">ملغي</option>
+                    </select>
+                  </div>
+
+                  {/* Contacts List */}
+                  <ScrollArea className="h-[400px] w-full">
+                    <div className="space-y-4">
+                      {filteredContacts.length > 0 ? (
+                        filteredContacts.map((contact) => (
+                          <div key={contact.id} className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
+                            <div className="flex items-start justify-between mb-3">
+                              <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                  <Mail className="w-5 h-5 text-blue-600" />
+                                </div>
+                                <div>
+                                  <h4 className="font-semibold text-gray-900">{contact.name}</h4>
+                                  <p className="text-sm text-gray-600">{contact.email}</p>
+                                  {contact.phone && (
+                                    <p className="text-sm text-gray-500 flex items-center gap-1">
+                                      <Phone className="w-3 h-3" />
+                                      {contact.phone}
+                                    </p>
+                                  )}
+                                </div>
+                              </div>
+                              <div className="text-left">
+                                <Badge className={getStatusColor(contact.status)}>
+                                  {contact.status}
+                                </Badge>
+                                <p className="text-xs text-gray-500 mt-1">
+                                  {formatDate(contact.date)}
+                                </p>
+                              </div>
+                            </div>
+                            
+                            <div className="mb-3">
+                              <h5 className="font-medium text-gray-800 mb-1">{contact.subject}</h5>
+                              {contact.company && (
+                                <p className="text-sm text-gray-600 mb-2">
+                                  <strong>الشركة:</strong> {contact.company}
+                                </p>
+                              )}
+                              <p className="text-sm text-gray-700 line-clamp-2">{contact.message}</p>
+                            </div>
+                            
+                            {contact.service && (
+                              <div className="mb-3">
+                                <Badge variant="secondary" className="text-xs">
+                                  {contact.service}
+                                </Badge>
+                              </div>
+                            )}
+                            
+                            {contact.replies && contact.replies.length > 0 && (
+                              <div className="bg-green-50 border border-green-200 rounded p-2 text-sm">
+                                <p className="text-green-800">
+                                  <strong>آخر رد:</strong> {contact.replies[contact.replies.length - 1].message}
+                                </p>
+                              </div>
+                            )}
+                            
+                            <div className="flex gap-2 mt-3">
+                              <Button size="sm" variant="outline">
+                                <Eye className="w-3 h-3 mr-1" />
+                                عرض
+                              </Button>
+                              <Button size="sm" variant="outline">
+                                <Mail className="w-3 h-3 mr-1" />
+                                رد
+                              </Button>
+                              {contact.status === "جديد" && (
+                                <Button size="sm" variant="default">
+                                  بدء المراجعة
+                                </Button>
+                              )}
+                            </div>
+                          </div>
+                        ))
+                      ) : (
+                        <div className="text-center py-8">
+                          <Mail className="w-12 h-12 text-gray-400 mx-auto mb-2" />
+                          <p className="text-gray-500">لا توجد استفسارات تطابق البحث</p>
+                        </div>
+                      )}
+                    </div>
+                  </ScrollArea>
+                </DialogContent>
+              </Dialog>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">

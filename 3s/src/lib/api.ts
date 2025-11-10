@@ -63,52 +63,254 @@ class ApiService {
       {
         id: 1,
         title: "مجمع الرياض التجاري الكبير",
+        slug: "riyadh-commercial-complex",
         category: "مباني تجارية",
-        description: "تقييم شامل للسلامة الهندسية لمجمع تجاري كبير",
-        status: "completed",
-        location: "الرياض",
-        created_at: "2024-01-01 00:00:00"
+        description: "تقييم شامل للسلامة الهندسية لمجمع تجاري كبير يضم أكثر من 200 متجر ومطعم",
+        status: "مكتمل",
+        location: "الرياض، حي العليا",
+        client: "شركة التطوير التجاري",
+        duration: "8 أشهر",
+        area: "50,000 م²",
+        floors: "4 طوابق",
+        rating: "4.9",
+        features: [
+          "تقييم أنظمة الإنذار والإطفاء",
+          "فحص المخارج الطارئة",
+          "تقييم الأحمال الإنشائية",
+          "مراجعة أنظمة التهوية",
+          "فحص الأنظمة الكهربائية"
+        ],
+        created_at: "2024-01-01 00:00:00",
+        visible: true
       },
       {
         id: 2,
         title: "برج الأعمال المتطور",
+        slug: "advanced-business-tower",
         category: "مباني إدارية",
-        description: "استشارات هندسية متقدمة لبرج أعمال حديث",
-        status: "completed",
-        location: "جدة",
-        created_at: "2024-01-01 00:00:00"
+        description: "استشارات هندسية متقدمة لبرج أعمال حديث بتقنيات ذكية",
+        status: "مكتمل",
+        location: "جدة، الكورنيش الشمالي",
+        client: "مجموعة الأعمال الدولية",
+        duration: "12 شهر",
+        area: "75,000 م²",
+        floors: "25 طابق",
+        rating: "4.8",
+        features: [
+          "تصميم أنظمة السلامة الذكية",
+          "تقييم المصاعد والسلالم المتحركة",
+          "فحص أنظمة مكافحة الحريق",
+          "مراجعة الأنظمة الأمنية",
+          "تقييم أنظمة إدارة المباني"
+        ],
+        created_at: "2024-01-01 00:00:00",
+        visible: true
+      },
+      {
+        id: 3,
+        title: "مستشفى الملك فهد الجديد",
+        slug: "king-fahd-hospital",
+        category: "مباني صحية",
+        description: "تقييم شامل للسلامة في مستشفى حديث بأحدث المعايير الطبية",
+        status: "مكتمل",
+        location: "الدمام، حي الشاطئ",
+        client: "وزارة الصحة",
+        duration: "10 أشهر",
+        area: "60,000 م²",
+        floors: "8 طوابق",
+        rating: "5.0",
+        features: [
+          "تقييم أنظمة الغازات الطبية",
+          "فحص غرف العمليات",
+          "مراجعة أنظمة التعقيم",
+          "تقييم أنظمة الطوارئ الطبية",
+          "فحص أنظمة التكييف المتخصصة"
+        ],
+        created_at: "2024-02-01 00:00:00",
+        visible: true
+      },
+      {
+        id: 4,
+        title: "مصنع البتروكيماويات المتقدم",
+        slug: "petrochemical-plant",
+        category: "مباني صناعية",
+        description: "تقييم السلامة الصناعية لمصنع بتروكيماويات بمعايير عالمية",
+        status: "مكتمل",
+        location: "الجبيل الصناعية",
+        client: "شركة سابك",
+        duration: "15 شهر",
+        area: "120,000 م²",
+        floors: "6 طوابق",
+        rating: "4.9",
+        features: [
+          "تقييم أنظمة السلامة الصناعية",
+          "فحص أنظمة مكافحة الانفجارات",
+          "مراجعة أنظمة التسرب",
+          "تقييم معدات الحماية الشخصية",
+          "فحص أنظمة الإنذار المبكر"
+        ],
+        created_at: "2024-03-01 00:00:00",
+        visible: false
+      },
+      {
+        id: 5,
+        title: "جامعة الأمير محمد الجديدة",
+        slug: "prince-mohammed-university",
+        category: "مباني تعليمية",
+        description: "تقييم السلامة لحرم جامعي حديث يضم كليات متعددة",
+        status: "مكتمل",
+        location: "الرياض، حي النرجس",
+        client: "وزارة التعليم",
+        duration: "6 أشهر",
+        area: "80,000 م²",
+        floors: "5 طوابق",
+        rating: "4.7",
+        features: [
+          "تقييم قاعات المحاضرات",
+          "فحص المختبرات العلمية",
+          "مراجعة أنظمة الإخلاء",
+          "تقييم المكتبات والمرافق",
+          "فحص الملاعب والصالات الرياضية"
+        ],
+        created_at: "2024-04-01 00:00:00",
+        visible: true
+      },
+      {
+        id: 6,
+        title: "فندق الريتز كارلتون الجديد",
+        slug: "ritz-carlton-hotel",
+        category: "مباني فندقية",
+        description: "تقييم السلامة لفندق فاخر بمعايير عالمية للضيافة",
+        status: "مكتمل",
+        location: "مكة المكرمة، أبراج البيت",
+        client: "مجموعة الريتز كارلتون",
+        duration: "9 أشهر",
+        area: "45,000 م²",
+        floors: "20 طابق",
+        rating: "4.8",
+        features: [
+          "تقييم أنظمة السلامة للضيوف",
+          "فحص المطابخ والمطاعم",
+          "مراجعة أنظمة المصاعد",
+          "تقييم أنظمة الأمان في الغرف",
+          "فحص المرافق الترفيهية"
+        ],
+        created_at: "2024-05-01 00:00:00",
+        visible: false
       }
     ],
     blogPosts: [
       {
         id: 1,
         title: "أهمية السلامة الهندسية في المشاريع الإنشائية الحديثة",
+        slug: "اهمية-السلامة-الهندسية-في-المشاريع-الانشائية-الحديثة",
         excerpt: "تعرف على أحدث معايير السلامة الهندسية وكيفية تطبيقها في المشاريع الإنشائية",
         date: "2024-01-15",
         author: "م. أحمد السعيد",
         category: "السلامة الهندسية",
         readTime: "5 دقائق",
-        image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&h=400&fit=crop"
+        image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&h=400&fit=crop",
+        visible: true,
+        content: `
+          <div class="article-content">
+            <h2 class="text-2xl font-bold text-foreground mb-4 mt-8">المقدمة</h2>
+            <p class="text-muted-foreground leading-relaxed mb-6">تعتبر السلامة الهندسية أحد أهم الجوانب في أي مشروع إنشائي حديث. فهي لا تتعلق فقط بحماية العاملين والممتلكات، بل تمتد لتشمل الاستدامة البيئية والامتثال للمعايير الدولية.</p>
+            
+            <div class="bg-primary/5 border-r-4 border-primary p-6 rounded-lg mb-6">
+              <p class="text-foreground font-medium">💡 <strong>هل تعلم؟</strong> تطبيق معايير السلامة الصحيحة يمكن أن يقلل من حوادث العمل بنسبة تصل إلى 85%.</p>
+            </div>
+            
+            <h2 class="text-2xl font-bold text-foreground mb-4 mt-8">أهمية السلامة في المشاريع الإنشائية</h2>
+            <p class="text-muted-foreground leading-relaxed mb-6">تشير الإحصائيات العالمية إلى أن نسبة كبيرة من الحوادث في مواقع البناء تحدث بسبب إهمال الإجراءات الوقائية.</p>
+          </div>
+        `,
+        tags: ["السلامة الهندسية", "البناء", "المشاريع الإنشائية"]
+      },
+      {
+        id: 1762762102310,
+        title: "مقالة تجريبية جديدة",
+        slug: "1762762102310-مقالة-تجريبية-جديدة",
+        excerpt: "هذه مقالة تجريبية لاختبار النظام",
+        date: "2024-11-10",
+        author: "م. اختبار",
+        category: "اختبار",
+        readTime: "3 دقائق",
+        image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&h=400&fit=crop",
+        visible: true,
+        content: `
+          <div class="article-content">
+            <h2 class="text-2xl font-bold text-foreground mb-4 mt-8">مقالة تجريبية</h2>
+            <p class="text-muted-foreground leading-relaxed mb-6">هذه مقالة تجريبية تم إنشاؤها لاختبار النظام والتأكد من عمل الروابط بشكل صحيح.</p>
+            
+            <div class="bg-primary/5 border-r-4 border-primary p-6 rounded-lg mb-6">
+              <p class="text-foreground font-medium">✅ <strong>نجح الاختبار!</strong> إذا كنت تقرأ هذا النص، فهذا يعني أن النظام يعمل بشكل صحيح.</p>
+            </div>
+          </div>
+        `,
+        tags: ["اختبار", "تجريبي"]
       },
       {
         id: 2,
         title: "دليل شامل لتقييم المخاطر في المباني التجارية",
+        slug: "دليل-شامل-لتقييم-المخاطر-في-المباني-التجارية",
         excerpt: "خطوات عملية لتحديد وتقييم المخاطر المحتملة في المباني التجارية",
         date: "2024-01-10",
         author: "م. فاطمة النوري",
         category: "تقييم المخاطر",
         readTime: "7 دقائق",
-        image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=400&fit=crop"
+        image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=400&fit=crop",
+        visible: true,
+        content: `
+          <div class="article-content">
+            <h2 class="text-2xl font-bold text-foreground mb-4 mt-8">مقدمة في تقييم المخاطر</h2>
+            <p class="text-muted-foreground leading-relaxed mb-6">تقييم المخاطر هو عملية منهجية لتحديد وتحليل وتقييم المخاطر المحتملة في المباني التجارية.</p>
+            
+            <h3 class="text-xl font-semibold text-foreground mb-3 mt-6">خطوات تقييم المخاطر:</h3>
+            <ul class="list-disc list-inside text-muted-foreground space-y-2 mb-6 mr-4">
+              <li>تحديد المخاطر المحتملة</li>
+              <li>تحليل احتمالية حدوث المخاطر</li>
+              <li>تقييم تأثير المخاطر</li>
+              <li>وضع خطط التخفيف</li>
+            </ul>
+          </div>
+        `,
+        tags: ["تقييم المخاطر", "المباني التجارية", "السلامة"]
       },
       {
         id: 3,
         title: "التقنيات الحديثة في فحص المباني والهياكل",
+        slug: "التقنيات-الحديثة-في-فحص-المباني-والهياكل",
         excerpt: "استكشف أحدث التقنيات المستخدمة في فحص وتقييم المباني",
         date: "2024-01-05",
         author: "م. خالد المطيري",
         category: "التقنيات الحديثة",
         readTime: "6 دقائق",
-        image: "https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=800&h=400&fit=crop"
+        image: "https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=800&h=400&fit=crop",
+        visible: false
+      },
+      {
+        id: 4,
+        title: "معايير السلامة في المستشفيات والمرافق الطبية",
+        slug: "معايير-السلامة-في-المستشفيات-والمرافق-الطبية",
+        excerpt: "دليل شامل لتطبيق معايير السلامة في البيئات الطبية الحساسة",
+        date: "2024-01-20",
+        author: "د. سارة أحمد",
+        category: "السلامة الطبية",
+        readTime: "8 دقائق",
+        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=400&fit=crop",
+        visible: true
+      },
+      {
+        id: 5,
+        title: "برامج التدريب على السلامة المهنية",
+        slug: "برامج-التدريب-على-السلامة-المهنية",
+        excerpt: "كيفية تطوير وتنفيذ برامج تدريبية فعالة للسلامة المهنية",
+        date: "2024-01-25",
+        author: "م. محمد الزهراني",
+        category: "التدريب والتطوير",
+        readTime: "10 دقائق",
+        image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=400&fit=crop",
+        visible: false
       }
     ],
     consultations: [
@@ -174,7 +376,9 @@ class ApiService {
     const storedCalculations = localStorage.getItem('3s_calculations');
     const storedAppointments = localStorage.getItem('3s_appointments');
 
-    return {
+    console.log('Loading stored blog posts from localStorage:', storedBlogPosts);
+
+    const result = {
       contacts: storedContacts ? JSON.parse(storedContacts) : this.mockData.contacts,
       services: storedServices ? JSON.parse(storedServices) : this.mockData.services,
       projects: storedProjects ? JSON.parse(storedProjects) : this.mockData.projects,
@@ -184,11 +388,19 @@ class ApiService {
       appointments: storedAppointments ? JSON.parse(storedAppointments) : this.mockData.appointments,
       analytics: this.mockData.analytics
     };
+
+    console.log('Final blogPosts data:', result.blogPosts);
+    return result;
   }
 
   // Save data to localStorage
   private saveStoredData(type: string, data: any[]) {
+    console.log(`Saving ${type} to localStorage:`, data);
     localStorage.setItem(`3s_${type}`, JSON.stringify(data));
+    
+    // التحقق من الحفظ
+    const saved = localStorage.getItem(`3s_${type}`);
+    console.log(`Verification - saved ${type}:`, saved);
   }
 
   private async request<T>(
@@ -196,7 +408,7 @@ class ApiService {
     options: RequestInit = {}
   ): Promise<ApiResponse<T>> {
     // Use mock data for development (when backend is not available)
-    const useMockData = false; // Set to false when backend is ready
+    const useMockData = true; // Set to false when backend is ready
 
     if (useMockData) {
       // Simulate API delay
@@ -224,17 +436,24 @@ class ApiService {
     }
 
     try {
+      console.log(`Making API request to: ${url}`);
       const response = await fetch(url, config);
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || 'API request failed');
+      
+      if (response.ok) {
+        const data = await response.json();
+        console.log(`API response successful for ${endpoint}:`, data);
+        return data;
+      } else {
+        console.error(`Backend request failed for ${endpoint}. Status: ${response.status}, StatusText: ${response.statusText}`);
+        // If backend fails, fall back to mock data
+        console.warn(`Using mock data for ${endpoint}`);
+        return this.getMockResponse<T>(endpoint, options);
       }
-
-      return data;
     } catch (error) {
-      console.error('API Error:', error);
-      throw error;
+      console.error(`Backend not available for ${endpoint}:`, error);
+      // If backend is not available, use mock data
+      console.warn(`Using mock data for ${endpoint}`);
+      return this.getMockResponse<T>(endpoint, options);
     }
   }
 
@@ -285,6 +504,9 @@ class ApiService {
         return { status: 'success', message: 'Blog post created successfully' } as ApiResponse<T>;
       }
       return { status: 'success', data: { posts: storedData.blogPosts } as T };
+    }
+    if (endpoint.includes('/blog-posts')) {
+      return { status: 'success', data: storedData.blogPosts as T };
     }
     if (endpoint.includes('/consultations') && options.method === 'POST') {
       const newConsultation = JSON.parse(options.body as string);
@@ -542,33 +764,51 @@ class ApiService {
     per_page?: number;
     category?: string;
   }) {
-    try {
-      const queryParams = new URLSearchParams();
-      if (params?.page) queryParams.append('page', params.page.toString());
-      if (params?.per_page) queryParams.append('per_page', params.per_page.toString());
-      if (params?.category) queryParams.append('category', params.category);
-
-      const url = `/api/blog-posts${queryParams.toString() ? '?' + queryParams.toString() : ''}`;
-      return await this.request<any[]>(url);
-    } catch (error) {
-      console.warn('API not available, using mock data for blog posts');
-      return this.getMockResponse<any[]>('/api/blog-posts');
-    }
+    return this.request<any[]>('/api/blog-posts');
   }
 
-  async getBlogPost(slug: string) {
-    try {
-      return await this.request<any>(`/api/blog-posts/${slug}`);
-    } catch (error) {
-      console.warn('API not available, using mock data for blog post');
-      const mockPost = this.mockData.blogPosts.find(post => 
-        post.title.toLowerCase().replace(/\s+/g, '-') === slug
+  async getBlogPost(slugOrId: string) {
+    const storedData = this.loadStoredData();
+    console.log('Searching for post with slugOrId:', slugOrId);
+    console.log('Available posts:', storedData.blogPosts.map(p => ({ id: p.id, slug: p.slug, title: p.title })));
+    
+    // محاولة تحويل slugOrId إلى رقم
+    const numericId = Number(slugOrId);
+    const isNumeric = !isNaN(numericId) && isFinite(numericId);
+    
+    const mockPost = storedData.blogPosts.find(post => {
+      // البحث بالـ ID (مقارنة دقيقة)
+      let idMatch = false;
+      if (isNumeric) {
+        idMatch = post.id === numericId || post.id.toString() === slugOrId;
+      } else {
+        idMatch = post.id.toString() === slugOrId;
+      }
+      
+      // البحث بالـ slug
+      const slugMatch = post.slug === slugOrId;
+      
+      // البحث بالعنوان المحول إلى slug
+      const titleSlug = post.title.toLowerCase().replace(/\s+/g, '-');
+      const titleMatch = titleSlug === slugOrId;
+      
+      // البحث بجزء من الـ slug (في حالة كان الـ slug يحتوي على timestamp)
+      const partialSlugMatch = post.slug && (
+        post.slug.includes(slugOrId) || 
+        slugOrId.includes(post.id.toString())
       );
-      return {
-        status: 'success' as const,
-        data: mockPost || null
-      };
-    }
+      
+      console.log(`Checking post ${post.id} (type: ${typeof post.id}): idMatch=${idMatch}, slugMatch=${slugMatch}, titleMatch=${titleMatch}, partialSlugMatch=${partialSlugMatch}`);
+      
+      return idMatch || slugMatch || titleMatch || partialSlugMatch;
+    });
+    
+    console.log('Found post:', mockPost);
+    
+    return {
+      status: 'success' as const,
+      data: mockPost || null
+    };
   }
 
   // Services (Public)
@@ -690,7 +930,8 @@ export const adminAPI = {
   checkAuth: () => {
     const token = localStorage.getItem('auth_token');
     const user = localStorage.getItem('user');
-    return !!(token && user);
+    const isAuthenticated = localStorage.getItem('isAuthenticated');
+    return !!(token && user && isAuthenticated === 'true');
   },
   // Contacts
   getContacts: (params?: any) => apiService.getContacts(params),
@@ -797,8 +1038,10 @@ export const adminAPI = {
       date: new Date().toISOString().split('T')[0],
       created_at: new Date().toISOString()
     };
+    console.log('Creating new blog post:', newPost);
     storedData.blogPosts.push(newPost);
     apiService['saveStoredData']('blog_posts', storedData.blogPosts);
+    console.log('Saved blog posts to localStorage:', storedData.blogPosts);
     return { status: 'success', message: 'Blog post created successfully', data: newPost };
   },
   updateBlogPost: async (id: number, data: any) => {
@@ -816,6 +1059,20 @@ export const adminAPI = {
     storedData.blogPosts = storedData.blogPosts.filter((post: any) => post.id !== id);
     apiService['saveStoredData']('blog_posts', storedData.blogPosts);
     return { status: 'success', message: 'Blog post deleted successfully' };
+  },
+  toggleBlogPostVisibility: async (id: number) => {
+    const storedData = apiService['loadStoredData']();
+    const post = storedData.blogPosts.find((post: any) => post.id === id);
+    if (post) {
+      post.visible = !post.visible;
+      apiService['saveStoredData']('blog_posts', storedData.blogPosts);
+      return { 
+        status: 'success', 
+        message: `تم ${post.visible ? 'إظهار' : 'إخفاء'} المقالة بنجاح`,
+        data: { visible: post.visible }
+      };
+    }
+    return { status: 'error', message: 'المقالة غير موجودة' };
   },
 
   // Services
@@ -857,6 +1114,7 @@ export const adminAPI = {
       ...data,
       id: Date.now(),
       status: 'completed',
+      visible: true,
       created_at: new Date().toISOString()
     };
     storedData.projects.push(newProject);
@@ -878,6 +1136,20 @@ export const adminAPI = {
     storedData.projects = storedData.projects.filter((project: any) => project.id !== id);
     apiService['saveStoredData']('projects', storedData.projects);
     return { status: 'success', message: 'Project deleted successfully' };
+  },
+  toggleProjectVisibility: async (id: number) => {
+    const storedData = apiService['loadStoredData']();
+    const project = storedData.projects.find((project: any) => project.id === id);
+    if (project) {
+      project.visible = !project.visible;
+      apiService['saveStoredData']('projects', storedData.projects);
+      return { 
+        status: 'success', 
+        message: `تم ${project.visible ? 'إظهار' : 'إخفاء'} المشروع بنجاح`,
+        data: { visible: project.visible }
+      };
+    }
+    return { status: 'error', message: 'المشروع غير موجود' };
   },
 
   // Pages
@@ -980,6 +1252,25 @@ export const clearStoredData = () => {
   localStorage.removeItem('3s_calculations');
   localStorage.removeItem('3s_appointments');
   console.log('All stored data cleared');
+};
+
+// Helper function to reset blog posts to default
+export const resetBlogPosts = () => {
+  localStorage.removeItem('3s_blog_posts');
+  console.log('Blog posts reset to default');
+};
+
+// Helper function to show all stored blog posts
+export const showStoredBlogPosts = () => {
+  const stored = localStorage.getItem('3s_blog_posts');
+  if (stored) {
+    const posts = JSON.parse(stored);
+    console.log('Stored blog posts:', posts);
+    return posts;
+  } else {
+    console.log('No blog posts in localStorage');
+    return [];
+  }
 };
 
 // Export types

@@ -50,22 +50,89 @@ const AdminContacts = () => {
   const loadContacts = async (search = "", status = "") => {
     try {
       setLoading(true);
-      const params = {
-        ...(search && { search }),
-        ...(status && status !== "جميع" && { status: status.toLowerCase() })
-      };
-
-      const response = await apiService.getContacts(params);
-
-      if (response.status === 'success' && response.data) {
-        setContacts((response.data as any).contacts || []);
+      
+      // استخدام البيانات المحفوظة محلياً أو البيانات الوهمية
+      const storedContacts = localStorage.getItem('3s_contacts');
+      let contactsData = [];
+      
+      if (storedContacts) {
+        contactsData = JSON.parse(storedContacts);
       } else {
-        toast({
-          title: "خطأ",
-          description: "حدث خطأ أثناء تحميل الاستفسارات",
-          variant: "destructive",
-        });
+        // بيانات وهمية افتراضية
+        contactsData = [
+          {
+            id: 1,
+            name: "أحمد محمد السالم",
+            email: "ahmed@example.com",
+            phone: "+966501234567",
+            company: "شركة البناء الحديث",
+            subject: "استفسار عن خدمات التقييم",
+            message: "نود معرفة المزيد عن خدمات تقييم السلامة الهندسية وتكلفتها للمشروع الجديد...",
+            service: "تقييم السلامة الهندسية",
+            status: "جديد",
+            priority: "عالية",
+            date: new Date().toISOString(),
+            replies: []
+          },
+          {
+            id: 2,
+            name: "فاطمة عبد الرحمن",
+            email: "fatima@company.com",
+            phone: "+966509876543",
+            company: "مجموعة الإنشاءات المتطورة",
+            subject: "طلب استشارة هندسية",
+            message: "نحتاج استشارة متخصصة في السلامة الهندسية لمشروع مجمع تجاري كبير...",
+            service: "الاستشارات الهندسية",
+            status: "قيد المراجعة",
+            priority: "متوسطة",
+            date: new Date(Date.now() - 86400000).toISOString(),
+            replies: []
+          },
+          {
+            id: 3,
+            name: "خالد العتيبي",
+            email: "khalid@development.com",
+            phone: "+966512345678",
+            company: "شركة التطوير العقاري",
+            subject: "تدريب فريق السلامة",
+            message: "نرغب في تدريب فريق السلامة لدينا على أحدث المعايير والتقنيات...",
+            service: "التدريب والتطوير",
+            status: "تم الرد",
+            priority: "منخفضة",
+            date: new Date(Date.now() - 172800000).toISOString(),
+            replies: [
+              {
+                id: 1,
+                message: "شكراً لتواصلكم معنا. سنقوم بإعداد برنامج تدريبي مخصص لفريقكم.",
+                date: new Date(Date.now() - 86400000).toISOString(),
+                author: "فريق 3S"
+              }
+            ]
+          }
+        ];
+        // حفظ البيانات الوهمية في localStorage
+        localStorage.setItem('3s_contacts', JSON.stringify(contactsData));
       }
+
+      // تطبيق الفلترة
+      let filteredContacts = contactsData;
+      
+      if (search) {
+        filteredContacts = filteredContacts.filter(contact =>
+          contact.name.toLowerCase().includes(search.toLowerCase()) ||
+          contact.email.toLowerCase().includes(search.toLowerCase()) ||
+          contact.company?.toLowerCase().includes(search.toLowerCase()) ||
+          contact.subject.toLowerCase().includes(search.toLowerCase())
+        );
+      }
+      
+      if (status && status !== "جميع") {
+        filteredContacts = filteredContacts.filter(contact =>
+          contact.status === status
+        );
+      }
+
+      setContacts(filteredContacts);
     } catch (error) {
       console.error('Error loading contacts:', error);
       toast({
@@ -121,21 +188,26 @@ const AdminContacts = () => {
   const updateContactStatus = async (contactId, newStatus) => {
     try {
       setUpdating(true);
-      const response = await apiService.updateContactStatus(contactId, newStatus.toLowerCase());
-
-      if (response.status === 'success') {
-        // Update local state
-        setContacts(prev => prev.map(contact =>
+      
+      // تحديث البيانات في localStorage
+      const storedContacts = localStorage.getItem('3s_contacts');
+      if (storedContacts) {
+        const contactsData = JSON.parse(storedContacts);
+        const updatedContacts = contactsData.map(contact =>
           contact.id === contactId ? { ...contact, status: newStatus } : contact
-        ));
-
-        toast({
-          title: "تم التحديث",
-          description: "تم تحديث حالة الاستفسار بنجاح",
-        });
-      } else {
-        throw new Error('Failed to update status');
+        );
+        localStorage.setItem('3s_contacts', JSON.stringify(updatedContacts));
       }
+
+      // Update local state
+      setContacts(prev => prev.map(contact =>
+        contact.id === contactId ? { ...contact, status: newStatus } : contact
+      ));
+
+      toast({
+        title: "تم التحديث",
+        description: "تم تحديث حالة الاستفسار بنجاح",
+      });
     } catch (error) {
       console.error('Error updating contact status:', error);
       toast({
@@ -151,10 +223,28 @@ const AdminContacts = () => {
   const deleteContact = async (contactId) => {
     if (confirm('هل أنت متأكد من حذف هذا الاستفسار؟')) {
       try {
-        // في التطبيق الحقيقي، هذا سيحذف من قاعدة البيانات
+        // تحديث البيانات في localStorage
+        const storedContacts = localStorage.getItem('3s_contacts');
+        if (storedContacts) {
+          const contactsData = JSON.parse(storedContacts);
+          const updatedContacts = contactsData.filter(contact => contact.id !== contactId);
+          localStorage.setItem('3s_contacts', JSON.stringify(updatedContacts));
+        }
+
+        // تحديث الحالة المحلية
         setContacts(prev => prev.filter(contact => contact.id !== contactId));
+        
+        toast({
+          title: "تم الحذف",
+          description: "تم حذف الاستفسار بنجاح",
+        });
       } catch (error) {
         console.error('Error deleting contact:', error);
+        toast({
+          title: "خطأ",
+          description: "حدث خطأ أثناء حذف الاستفسار",
+          variant: "destructive",
+        });
       }
     }
   };

@@ -20,7 +20,11 @@ const Projects = () => {
       setLoading(true);
       setError(null);
       const response = await apiService.getProjects();
-      setProjects(response.data || []);
+      // Handle both direct array and wrapped object response
+      const projectsData = response.data?.projects || response.data || [];
+      // فلترة المشاريع لإظهار المرئية فقط
+      const visibleProjects = Array.isArray(projectsData) ? projectsData.filter(project => project.visible !== false) : [];
+      setProjects(visibleProjects);
     } catch (err) {
       console.error('Error loading projects:', err);
       setError('فشل في تحميل المشاريع');

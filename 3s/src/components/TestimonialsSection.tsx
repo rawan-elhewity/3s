@@ -1,5 +1,6 @@
 import { Star, Quote } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Link } from "react-router-dom";
 
 const TestimonialsSection = () => {
   const testimonials = [
@@ -108,12 +109,16 @@ const TestimonialsSection = () => {
               احصل على استشارة مجانية واكتشف كيف يمكننا مساعدتك في تحقيق أعلى معايير السلامة لمشروعك
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="btn-accent">
-                احصل على استشارة مجانية
-              </button>
-              <button className="border-2 border-primary-foreground text-primary-foreground bg-transparent hover:bg-primary-foreground hover:text-primary px-6 py-3 rounded-lg font-medium transition-all duration-300">
-                تواصل معنا الآن
-              </button>
+              <Link to="/contact">
+                <button className="btn-accent">
+                  احصل على استشارة مجانية
+                </button>
+              </Link>
+              <Link to="/contact">
+                <button className="border-2 border-primary-foreground text-primary-foreground bg-transparent hover:bg-primary-foreground hover:text-primary px-6 py-3 rounded-lg font-medium transition-all duration-300">
+                  تواصل معنا الآن
+                </button>
+              </Link>
             </div>
           </div>
         </div>

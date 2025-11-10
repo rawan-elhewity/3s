@@ -1,5 +1,6 @@
 import { ArrowLeft, Shield, Award, Users, Star, Zap, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-image.jpg";
 
 const HeroSection = () => {
@@ -75,12 +76,14 @@ const HeroSection = () => {
                 <span className="font-arabic font-bold">احصل على استشارة مجانية</span>
                 <ArrowLeft className="w-6 h-6 me-4 group-hover:translate-x-2 transition-transform duration-300" />
               </Button>
-              <Button 
-                variant="outline" 
-                className="border-3 border-white text-white bg-white/10 backdrop-blur-md hover:bg-white hover:text-slate-900 text-xl px-12 py-6 h-auto transition-all duration-500 hover:scale-110 hover:rotate-1"
-              >
-                <span className="font-arabic font-bold">تعرف على خدماتنا</span>
-              </Button>
+              <Link to="/services">
+                <Button 
+                  variant="outline" 
+                  className="border-3 border-white text-white bg-white/10 backdrop-blur-md hover:bg-white hover:text-slate-900 text-xl px-12 py-6 h-auto transition-all duration-500 hover:scale-110 hover:rotate-1"
+                >
+                  <span className="font-arabic font-bold">تعرف على خدماتنا</span>
+                </Button>
+              </Link>
             </div>
 
             {/* Enhanced Trust Indicators */}

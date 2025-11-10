@@ -1,6 +1,7 @@
 import { ArrowLeft, Sparkles, Zap, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Link } from "react-router-dom";
 import serviceInspection from "@/assets/service-inspection.jpg";
 import serviceConsulting from "@/assets/service-consulting.jpg";
 import serviceTraining from "@/assets/service-training.jpg";
@@ -139,10 +140,12 @@ const ServicesSection = () => {
               <p className="text-primary-foreground/90 mb-8 text-xl font-arabic">
                 نقدم حلولاً مخصصة تناسب احتياجاتك الخاصة
               </p>
-              <Button className="btn-accent text-xl px-12 py-4 h-auto hover:scale-110 transition-all duration-500">
-                <span className="font-arabic font-bold">عرض جميع الخدمات</span>
-                <ArrowLeft className="w-6 h-6 mr-4" />
-              </Button>
+              <Link to="/services">
+                <Button className="btn-accent text-xl px-12 py-4 h-auto hover:scale-110 transition-all duration-500">
+                  <span className="font-arabic font-bold">عرض جميع الخدمات</span>
+                  <ArrowLeft className="w-6 h-6 mr-4" />
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
